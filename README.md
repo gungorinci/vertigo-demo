@@ -5,7 +5,7 @@ The player spins a wheel zone after zone, collecting rewards. A bomb on the
 wheel takes everything collected so far; on a safe or super zone the player
 can leave and keep it all.
 
-- **Unity:** 6000.3.23f1
+- **Unity:** 2021.3.45f2
 - **Platform:** Android (APK in [Releases](https://github.com/gungorinci/vertigo-demo/releases))
 - **Scene:** `Assets/Scenes/Wheel.unity`
 
