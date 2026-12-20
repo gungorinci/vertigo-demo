@@ -10,13 +10,13 @@ namespace VertigoDemo.Core
         public static int Pick(IReadOnlyList<int> weights, IRandomSource random)
         {
             int total = 0;
-            foreach (int weight in weights)
+            for (int i = 0; i < weights.Count; i++)
             {
-                if (weight < 0)
+                if (weights[i] < 0)
                 {
                     throw new ArgumentException("Weights cannot be negative.");
                 }
-                total += weight;
+                total += weights[i];
             }
 
             if (total == 0)

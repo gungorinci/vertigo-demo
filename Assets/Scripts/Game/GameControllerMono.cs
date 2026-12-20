@@ -126,9 +126,9 @@ namespace VertigoDemo.Game
 
         private void OnLeaveRequested(LeaveRequestedEvent evt)
         {
+            // The leave button is off when leaving is not allowed, so a request here is only a late tap.
             if (!_session.CanLeave)
             {
-                Debug.LogWarning($"Leave request ignored in zone {_session.Zone} while the session is {_session.State}.");
                 return;
             }
 

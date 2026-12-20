@@ -22,12 +22,14 @@ namespace VertigoDemo.UI
         private readonly Dictionary<RewardData, RewardBoxViewMono> _boxes = new Dictionary<RewardData, RewardBoxViewMono>();
         private IEventBus _bus;
         private ObjectPool<RewardBoxViewMono> _boxPool;
+        private HorizontalLayoutGroup _layout;
 
         #region Unity
 
         private void Awake()
         {
             _boxPool = new ObjectPool<RewardBoxViewMono>(CreateBox, OnGetBox, OnReleaseBox);
+            _layout = _container.GetComponent<HorizontalLayoutGroup>();
         }
 
         private void OnEnable()
@@ -91,10 +93,9 @@ namespace VertigoDemo.UI
             }
 
             // A new box is appended at the right end of the container.
-            var layout = _container.GetComponent<HorizontalLayoutGroup>();
-            float spacing = layout && _boxes.Count > 0 ? layout.spacing : 0f;
+            float spacing = _layout && _boxes.Count > 0 ? _layout.spacing : 0f;
             float halfBox = ((RectTransform)_boxPrefab.transform).rect.width * 0.5f;
-            float rightPadding = layout ? layout.padding.right : 0f;
+            float rightPadding = _layout ? _layout.padding.right : 0f;
             float lastBoxRight = _container.rect.xMax - rightPadding;
             var local = new Vector3(lastBoxRight + spacing + halfBox, _container.rect.center.y);
             return _container.TransformPoint(local);

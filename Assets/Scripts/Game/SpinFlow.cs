@@ -14,9 +14,11 @@ namespace VertigoDemo.Game
         private readonly IRandomSource _random;
         private readonly SpinViews _views;
         private readonly SpinTimings _timings;
+        private readonly List<int> _weights = new List<int>(ZoneTypeData.WHEEL_SLOT_COUNT);
 
         private IReadOnlyList<RolledSlice> _slices;
         private string _wheelName;
+        private int _totalWeight;
         private SpinContext _spin;
         private Tween _pendingStep;
 
@@ -37,6 +39,14 @@ namespace VertigoDemo.Game
         {
             _slices = slices;
             _wheelName = wheelName;
+
+            _weights.Clear();
+            _totalWeight = 0;
+            for (int i = 0; i < slices.Count; i++)
+            {
+                _weights.Add(slices[i].Weight);
+                _totalWeight += slices[i].Weight;
+            }
         }
 
         public void Dispose()
@@ -54,27 +64,19 @@ namespace VertigoDemo.Game
 
         private void OnSpinRequested(SpinRequestedEvent evt)
         {
+            // The spin button is off outside Idle, so a request here is only a late tap.
             if (!_session.CanSpin)
             {
-                Debug.LogWarning($"Spin request ignored while the session is {_session.State}.");
                 return;
             }
 
-            var weights = new List<int>(_slices.Count);
-            int totalWeight = 0;
-            foreach (RolledSlice slice in _slices)
-            {
-                weights.Add(slice.Weight);
-                totalWeight += slice.Weight;
-            }
-
-            if (totalWeight == 0)
+            if (_totalWeight == 0)
             {
                 Debug.LogError($"No slice can be picked on '{_wheelName}'.");
                 return;
             }
 
-            int winnerIndex = WeightedPicker.Pick(weights, _random);
+            int winnerIndex = WeightedPicker.Pick(_weights, _random);
             _spin = new SpinContext(winnerIndex, _slices[winnerIndex]);
 
             _session.BeginSpin();
