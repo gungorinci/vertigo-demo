@@ -30,12 +30,19 @@ namespace VertigoDemo.UI
             _boxPool = new ObjectPool<RewardBoxViewMono>(CreateBox, OnGetBox, OnReleaseBox);
         }
 
-        private void OnDestroy()
+        private void OnEnable()
         {
             if (_bus != null)
             {
-                _bus.Unsubscribe<RewardChangedEvent<RewardData>>(OnRewardChanged);
-                _bus.Unsubscribe<RewardsClearedEvent>(OnRewardsCleared);
+                Subscribe();
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_bus != null)
+            {
+                Unsubscribe();
             }
         }
 
@@ -45,9 +52,22 @@ namespace VertigoDemo.UI
 
         public void Bind(IEventBus bus)
         {
+            Unbind();
             _bus = bus;
-            _bus.Subscribe<RewardChangedEvent<RewardData>>(OnRewardChanged);
-            _bus.Subscribe<RewardsClearedEvent>(OnRewardsCleared);
+            if (isActiveAndEnabled)
+            {
+                Subscribe();
+            }
+        }
+
+        public void Unbind()
+        {
+            if (_bus == null)
+            {
+                return;
+            }
+            Unsubscribe();
+            _bus = null;
         }
 
         public void Reveal(RewardData reward)
@@ -78,6 +98,22 @@ namespace VertigoDemo.UI
             float lastBoxRight = _container.rect.xMax - rightPadding;
             var local = new Vector3(lastBoxRight + spacing + halfBox, _container.rect.center.y);
             return _container.TransformPoint(local);
+        }
+
+        #endregion
+
+        #region Subscription
+
+        private void Subscribe()
+        {
+            _bus.Subscribe<RewardChangedEvent<RewardData>>(OnRewardChanged);
+            _bus.Subscribe<RewardsClearedEvent>(OnRewardsCleared);
+        }
+
+        private void Unsubscribe()
+        {
+            _bus.Unsubscribe<RewardChangedEvent<RewardData>>(OnRewardChanged);
+            _bus.Unsubscribe<RewardsClearedEvent>(OnRewardsCleared);
         }
 
         #endregion

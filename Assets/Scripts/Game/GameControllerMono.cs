@@ -31,6 +31,7 @@ namespace VertigoDemo.Game
         private SpinFlow _spinFlow;
         private EconomyPresenter _economy;
         private ZonePresenter _zones;
+        private ResultPresenter _result;
 
         #region Unity
 
@@ -41,6 +42,7 @@ namespace VertigoDemo.Game
             _random = _randomSettings.CreateSource();
             _session = new GameSession<RewardData>(_bus, schedule);
             _resultPanel.Bind(_bus);
+            _result = new ResultPresenter(_bus, _resultPanel);
             _controls.Bind(_bus);
             _rewardHud.Bind(_bus);
             var spinViews = new SpinViews(_wheelView, _spinAnimator, _winEffect, _rewardHud, _rewardFly);
@@ -68,6 +70,10 @@ namespace VertigoDemo.Game
             if (_zones != null)
             {
                 _zones.Dispose();
+            }
+            if (_result != null)
+            {
+                _result.Dispose();
             }
         }
 

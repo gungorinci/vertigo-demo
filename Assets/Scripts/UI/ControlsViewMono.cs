@@ -18,8 +18,22 @@ namespace VertigoDemo.UI
 
         public void Bind(IEventBus bus)
         {
+            Unbind();
             _bus = bus;
-            _bus.Subscribe<SessionStateChangedEvent>(OnStateChanged);
+            if (isActiveAndEnabled)
+            {
+                Subscribe();
+            }
+        }
+
+        public void Unbind()
+        {
+            if (_bus == null)
+            {
+                return;
+            }
+            Unsubscribe();
+            _bus = null;
         }
 
         #endregion
@@ -30,20 +44,34 @@ namespace VertigoDemo.UI
         {
             _spinButton.onClick.AddListener(OnSpinClicked);
             _leaveButton.onClick.AddListener(OnLeaveClicked);
+            if (_bus != null)
+            {
+                Subscribe();
+            }
         }
 
         private void OnDisable()
         {
             _spinButton.onClick.RemoveListener(OnSpinClicked);
             _leaveButton.onClick.RemoveListener(OnLeaveClicked);
-        }
-
-        private void OnDestroy()
-        {
             if (_bus != null)
             {
-                _bus.Unsubscribe<SessionStateChangedEvent>(OnStateChanged);
+                Unsubscribe();
             }
+        }
+
+        #endregion
+
+        #region Subscription
+
+        private void Subscribe()
+        {
+            _bus.Subscribe<SessionStateChangedEvent>(OnStateChanged);
+        }
+
+        private void Unsubscribe()
+        {
+            _bus.Unsubscribe<SessionStateChangedEvent>(OnStateChanged);
         }
 
         #endregion

@@ -7,7 +7,7 @@ using VertigoDemo.Core;
 
 namespace VertigoDemo.UI
 {
-    public class ResultPanelViewMono : MonoBehaviour
+    public class ResultPanelViewMono : MonoBehaviour, IResultPanelView
     {
         private const string POPUP_NAME = "ui_animator_popup_result";
         private const string ICON_NAME = "ui_image_result_icon_value";
@@ -29,10 +29,26 @@ namespace VertigoDemo.UI
 
         #region Public API
 
+        // The panel only publishes the restart request. ResultPresenter decides when it is shown,
+        // so the panel does not need to listen while it is hidden.
         public void Bind(IEventBus bus)
         {
             _bus = bus;
-            _bus.Subscribe<SessionStateChangedEvent>(OnStateChanged);
+        }
+
+        public void ShowLost()
+        {
+            Show(_loseIcon, UiTexts.LOSE_TITLE, UiTexts.LOSE_BUTTON);
+        }
+
+        public void ShowWon()
+        {
+            Show(_winIcon, UiTexts.WIN_TITLE, UiTexts.WIN_BUTTON);
+        }
+
+        public void Hide()
+        {
+            gameObject.SetActive(false);
         }
 
         #endregion
@@ -49,33 +65,9 @@ namespace VertigoDemo.UI
             _restartButton.onClick.RemoveListener(OnRestartClicked);
         }
 
-        private void OnDestroy()
-        {
-            if (_bus != null)
-            {
-                _bus.Unsubscribe<SessionStateChangedEvent>(OnStateChanged);
-            }
-        }
-
         #endregion
 
         #region Handlers
-
-        private void OnStateChanged(SessionStateChangedEvent evt)
-        {
-            if (evt.State == SessionState.Lost)
-            {
-                Show(_loseIcon, UiTexts.LOSE_TITLE, UiTexts.LOSE_BUTTON);
-            }
-            else if (evt.State == SessionState.Left)
-            {
-                Show(_winIcon, UiTexts.WIN_TITLE, UiTexts.WIN_BUTTON);
-            }
-            else if (evt.State == SessionState.Idle)
-            {
-                Hide();
-            }
-        }
 
         private void OnRestartClicked()
         {
@@ -95,11 +87,6 @@ namespace VertigoDemo.UI
             gameObject.SetActive(true);
             _popup.localScale = Vector3.zero;
             _popup.DOScale(1f, _popDuration).SetEase(Ease.OutBack).SetLink(gameObject);
-        }
-
-        private void Hide()
-        {
-            gameObject.SetActive(false);
         }
 
         #endregion
