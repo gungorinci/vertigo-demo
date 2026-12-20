@@ -58,7 +58,7 @@ namespace VertigoDemo.Tests
             _bus.Subscribe<SessionStateChangedEvent>(evt => lastState = evt.State);
 
             session.BeginSpin();
-            session.CompleteSpin("cash", 5, isBomb: false);
+            session.CompleteSpin("cash", 5, TestEffects.Collect);
 
             Assert.AreEqual(2, zone);
             Assert.AreEqual(SessionState.Idle, lastState);

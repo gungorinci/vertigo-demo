@@ -8,8 +8,7 @@ namespace VertigoDemo.Data
     {
         [SerializeField, FormerlySerializedAs("displayName")] private string _displayName;
         [SerializeField, FormerlySerializedAs("icon")] private Sprite _icon;
-        [SerializeField, FormerlySerializedAs("isBomb")] private bool _isBomb;
-        [SerializeField] private bool _isCurrency;
+        [SerializeField] private RewardEffect _effect;
 
         public string DisplayName
         {
@@ -21,14 +20,23 @@ namespace VertigoDemo.Data
             get { return _icon; }
         }
 
-        public bool IsBomb
+        public RewardEffect Effect
         {
-            get { return _isBomb; }
+            get { return _effect; }
         }
 
-        public bool IsCurrency
+        #region Validation
+
+#if UNITY_EDITOR
+        private void OnValidate()
         {
-            get { return _isCurrency; }
+            if (!_effect)
+            {
+                Debug.LogError($"{name}: no effect is assigned.", this);
+            }
         }
+#endif
+
+        #endregion
     }
 }

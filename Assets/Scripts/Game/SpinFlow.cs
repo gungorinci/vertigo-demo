@@ -8,7 +8,7 @@ using VertigoDemo.UI;
 
 namespace VertigoDemo.Game
 {
-    public class SpinFlow : IDisposable
+    public class SpinFlow : IDisposable, IRewardPresentation
     {
         private readonly IEventBus _bus;
         private readonly GameSession<RewardData> _session;
@@ -105,15 +105,7 @@ namespace VertigoDemo.Game
         private void OnWheelStopped()
         {
             _winEffect.Play(_winnerIndex);
-
-            if (_winner.Reward.IsBomb)
-            {
-                DOVirtual.DelayedCall(_resultDelay, CompleteSpin).SetLink(_owner);
-                return;
-            }
-
-            _rewardHud.Reveal(_winner.Reward);
-            DOVirtual.DelayedCall(_flyDelay, FlyReward).SetLink(_owner);
+            _winner.Reward.Effect.Present(this, _winner.Reward);
         }
 
         private void FlyReward()
@@ -125,7 +117,22 @@ namespace VertigoDemo.Game
 
         private void CompleteSpin()
         {
-            _session.CompleteSpin(_winner.Reward, _winner.Amount, _winner.Reward.IsBomb);
+            _session.CompleteSpin(_winner.Reward, _winner.Amount, _winner.Reward.Effect);
+        }
+
+        #endregion
+
+        #region Presentation
+
+        void IRewardPresentation.ShowCollected(RewardData reward)
+        {
+            _rewardHud.Reveal(reward);
+            DOVirtual.DelayedCall(_flyDelay, FlyReward).SetLink(_owner);
+        }
+
+        void IRewardPresentation.ShowLost()
+        {
+            DOVirtual.DelayedCall(_resultDelay, CompleteSpin).SetLink(_owner);
         }
 
         #endregion

@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _displayName: Small Chest
   _icon: {fileID: 21300000, guid: 9ab22fd3d6f977d4b86b5dd38cc24b8d, type: 3}
-  _isBomb: 0
-  _isCurrency: 0
+  _effect: {fileID: 11400000, guid: 966ef7a381b7462eb8e2ae8bf87bd9f9, type: 2}

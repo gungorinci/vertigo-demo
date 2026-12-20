@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _displayName: Shotgun T3
   _icon: {fileID: 21300000, guid: 4873fee0133151644a0111bca0f2131c, type: 3}
-  _isBomb: 0
-  _isCurrency: 0
+  _effect: {fileID: 11400000, guid: 966ef7a381b7462eb8e2ae8bf87bd9f9, type: 2}

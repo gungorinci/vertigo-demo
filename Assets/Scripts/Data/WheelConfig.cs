@@ -50,7 +50,7 @@ namespace VertigoDemo.Data
                         continue;
                     }
                     rewards++;
-                    if (reward.IsBomb)
+                    if (reward.Effect is BombRewardEffect)
                     {
                         bombs++;
                     }

@@ -32,6 +32,9 @@ can leave and keep it all.
   `BombPlacement`), so a bomb left in a config can never reach the wheel.
   Empty slices are never picked.
 - Hitting the bomb loses all collected rewards; the game can be restarted.
+- What a reward does comes from its effect asset (`Effect_Collect`, `Effect_Currency`,
+  `Effect_Bomb`). A new kind of reward is a new `RewardEffect` subclass; the session,
+  spin flow and wallet stay as they are.
 - The player can leave only on a zone without a bomb (safe and super) while the
   wheel is not spinning (`ZoneRules.CanLeave`, the rule lives in one place).
 - Leaving moves the collected rewards into the wallet, which is saved to

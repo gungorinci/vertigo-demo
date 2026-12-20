@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _displayName: SMG T3
   _icon: {fileID: 21300000, guid: cfd34b9713666bb4b91191294c589cdd, type: 3}
-  _isBomb: 0
-  _isCurrency: 0
+  _effect: {fileID: 11400000, guid: 966ef7a381b7462eb8e2ae8bf87bd9f9, type: 2}

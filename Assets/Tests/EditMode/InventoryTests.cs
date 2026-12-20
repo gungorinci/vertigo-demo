@@ -27,7 +27,7 @@ namespace VertigoDemo.Tests
             bus.Subscribe<InventoryChangedEvent>(evt => changes++);
 
             session.BeginSpin();
-            session.CompleteSpin("cash", 7, isBomb: false);
+            session.CompleteSpin("cash", 7, TestEffects.Collect);
             inventory.AddAll(session.Collected);
             session.Leave();
 

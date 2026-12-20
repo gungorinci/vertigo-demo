@@ -29,7 +29,7 @@ namespace VertigoDemo.Game
 
             foreach (RewardData reward in catalog)
             {
-                if (reward.IsCurrency)
+                if (reward.Effect && reward.Effect.ShowsInWallet)
                 {
                     _currencies.Add(reward);
                 }

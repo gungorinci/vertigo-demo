@@ -101,7 +101,7 @@ namespace VertigoDemo.Tests
             WinUntil(7);
 
             _session.BeginSpin();
-            _session.CompleteSpin("bomb", 1, isBomb: true);
+            _session.CompleteSpin("bomb", 1, TestEffects.Bomb);
 
             Assert.AreEqual(SessionState.Lost, _session.State);
             Assert.IsEmpty(_session.Collected);
@@ -143,13 +143,31 @@ namespace VertigoDemo.Tests
             Assert.IsFalse(_session.CanLeave);
         }
 
+        [Test]
+        public void NewRewardKind_NeedsNoSessionChange()
+        {
+            _session.BeginSpin();
+            _session.CompleteSpin("gold", 5, new DoubleEffect());
+
+            Assert.AreEqual(10, _session.Collected["gold"]);
+            Assert.AreEqual(2, _session.Zone);
+        }
+
+        private class DoubleEffect : IRewardEffect<string>
+        {
+            public void Apply(IRunRewards<string> run, string reward, int amount)
+            {
+                run.Collect(reward, amount * 2);
+            }
+        }
+
         // Plays winning spins (1 cash each) until the session reaches the given zone.
         private void WinUntil(int zone)
         {
             while (_session.Zone < zone)
             {
                 _session.BeginSpin();
-                _session.CompleteSpin("cash", 1, isBomb: false);
+                _session.CompleteSpin("cash", 1, TestEffects.Collect);
             }
         }
     }

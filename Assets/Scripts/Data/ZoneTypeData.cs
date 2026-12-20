@@ -79,7 +79,7 @@ namespace VertigoDemo.Data
 
         private static bool IsBombSlice(RolledSlice slice)
         {
-            return slice.Reward && slice.Reward.IsBomb;
+            return slice.Reward && slice.Reward.Effect is BombRewardEffect;
         }
 
         #endregion
@@ -100,7 +100,7 @@ namespace VertigoDemo.Data
             {
                 Debug.LogError($"{name}: {_wheel.name} gives {slots} slices, the wheel has {WHEEL_SLOT_COUNT} slots.", this);
             }
-            if (_hasBomb && (!_bombReward || !_bombReward.IsBomb))
+            if (_hasBomb && (!_bombReward || !(_bombReward.Effect is BombRewardEffect)))
             {
                 Debug.LogError($"{name}: has a bomb, so it needs a bomb reward.", this);
             }

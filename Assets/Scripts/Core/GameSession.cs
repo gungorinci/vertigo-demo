@@ -11,7 +11,7 @@ namespace VertigoDemo.Core
         Left
     }
 
-    public class GameSession<TReward>
+    public class GameSession<TReward> : IRunRewards<TReward>
     {
         private readonly Dictionary<TReward, int> _collected = new Dictionary<TReward, int>();
         private readonly IEventBus _bus;
@@ -57,24 +57,18 @@ namespace VertigoDemo.Core
             SetState(SessionState.Spinning);
         }
 
-        public void CompleteSpin(TReward reward, int amount, bool isBomb)
+        public void CompleteSpin(TReward reward, int amount, IRewardEffect<TReward> effect)
         {
             if (State != SessionState.Spinning)
             {
                 throw new InvalidOperationException("No spin in progress.");
             }
 
-            if (isBomb)
+            effect.Apply(this, reward, amount);
+            if (State == SessionState.Lost)
             {
-                ClearRewards();
-                SetState(SessionState.Lost);
                 return;
             }
-
-            _collected.TryGetValue(reward, out int total);
-            total += amount;
-            _collected[reward] = total;
-            _bus.Publish(new RewardChangedEvent<TReward>(reward, total));
 
             Zone++;
             PublishZone();
@@ -101,6 +95,24 @@ namespace VertigoDemo.Core
         public void AnnounceState()
         {
             _bus.Publish(new SessionStateChangedEvent(State, CanSpin, CanLeave));
+        }
+
+        #endregion
+
+        #region Run Rewards
+
+        void IRunRewards<TReward>.Collect(TReward reward, int amount)
+        {
+            _collected.TryGetValue(reward, out int total);
+            total += amount;
+            _collected[reward] = total;
+            _bus.Publish(new RewardChangedEvent<TReward>(reward, total));
+        }
+
+        void IRunRewards<TReward>.LoseAll()
+        {
+            ClearRewards();
+            SetState(SessionState.Lost);
         }
 
         #endregion
