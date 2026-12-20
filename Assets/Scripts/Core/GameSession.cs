@@ -15,10 +15,12 @@ namespace VertigoDemo.Core
     {
         private readonly Dictionary<TReward, int> _collected = new Dictionary<TReward, int>();
         private readonly IEventBus _bus;
+        private readonly IZoneLookup _zones;
 
-        public GameSession(IEventBus bus)
+        public GameSession(IEventBus bus, IZoneLookup zones)
         {
             _bus = bus;
+            _zones = zones;
         }
 
         public int Zone { get; private set; } = 1;
@@ -41,7 +43,7 @@ namespace VertigoDemo.Core
 
         public bool CanLeave
         {
-            get { return !IsOver && ZoneRules.CanLeave(State == SessionState.Spinning, _collected.Count > 0); }
+            get { return !IsOver && ZoneRules.CanLeave(State == SessionState.Spinning, _zones.HasBomb(Zone)); }
         }
 
         #region Public API

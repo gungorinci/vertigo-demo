@@ -37,15 +37,16 @@ namespace VertigoDemo.Game
         private void Start()
         {
             List<ZoneTypeData> zoneTypes = CollectZoneTypes();
+            var schedule = new ZoneSchedule<ZoneTypeData>(zoneTypes);
             _random = _randomSettings.CreateSource();
-            _session = new GameSession<RewardData>(_bus);
+            _session = new GameSession<RewardData>(_bus, schedule);
             _resultPanel.Bind(_bus);
             _controls.Bind(_bus);
             _rewardHud.Bind(_bus);
             _spinFlow = new SpinFlow(_bus, _session, _random, _wheelView, _spinAnimator, _winEffect,
                 _rewardHud, _rewardFly, gameObject, _resultDelay, _flyDelay);
             _economy = new EconomyPresenter(_bus, _session, new FileSaveStore(), _walletView, CollectRewards(zoneTypes));
-            _zones = new ZonePresenter(_bus, _session, new ZoneSchedule<ZoneTypeData>(zoneTypes),
+            _zones = new ZonePresenter(_bus, _session, schedule,
                 _random, _spinFlow, _wheelView, _winEffect, _hud);
             Subscribe();
             _zones.ShowZone();

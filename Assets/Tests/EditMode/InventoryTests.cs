@@ -21,7 +21,7 @@ namespace VertigoDemo.Tests
         public void LeavingTransfersTheCollectedRewards()
         {
             var bus = new EventBus();
-            var session = new GameSession<string>(bus);
+            var session = new GameSession<string>(bus, new FixedZoneLookup(hasBomb: false));
             var inventory = new Inventory<string>(bus);
             int changes = 0;
             bus.Subscribe<InventoryChangedEvent>(evt => changes++);

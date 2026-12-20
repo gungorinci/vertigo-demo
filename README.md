@@ -2,8 +2,8 @@
 
 A risk-and-reward wheel game made for the Vertigo Games developer demo.
 The player spins a wheel zone after zone, collecting rewards. A bomb on the
-wheel takes everything collected so far; after any spin the player can leave
-and keep it all.
+wheel takes everything collected so far; on a safe or super zone the player
+can leave and keep it all.
 
 - **Unity:** 6000.3.23f1
 - **Platform:** Android (APK in [Releases](https://github.com/gungorinci/vertigo-demo/releases))
@@ -30,8 +30,8 @@ and keep it all.
 - A normal wheel has exactly one bomb slice, safe and super wheels have none;
   `WheelConfig.OnValidate` logs an error otherwise. Empty slices are never picked.
 - Hitting the bomb loses all collected rewards; the game can be restarted.
-- The player can leave whenever the wheel is not spinning and at least one
-  reward has been collected (`ZoneRules.CanLeave`, the rule lives in one place).
+- The player can leave only on a zone without a bomb (safe and super) while the
+  wheel is not spinning (`ZoneRules.CanLeave`, the rule lives in one place).
 - Leaving moves the collected rewards into the wallet, which is saved to
   `save.json` and loaded on the next start.
 - Zones are endless; the wheel type is decided only by the zone number.

@@ -4,9 +4,9 @@ namespace VertigoDemo.Core
     {
         #region Public API
 
-        public static bool CanLeave(bool isSpinning, bool hasRewards)
+        public static bool CanLeave(bool isSpinning, bool zoneHasBomb)
         {
-            return !isSpinning && hasRewards;
+            return !isSpinning && !zoneHasBomb;
         }
 
         #endregion

@@ -51,7 +51,7 @@ namespace VertigoDemo.Tests
         [Test]
         public void Session_PublishesZoneAndStateChanges()
         {
-            var session = new GameSession<string>(_bus);
+            var session = new GameSession<string>(_bus, new FixedZoneLookup(hasBomb: true));
             int zone = 0;
             SessionState lastState = SessionState.Spinning;
             _bus.Subscribe<ZoneChangedEvent>(evt => zone = evt.Zone);

@@ -35,13 +35,13 @@ namespace VertigoDemo.Tests
                 new TestZoneType(SILVER, 5, false),
                 new TestZoneType(GOLD, 30, false)
             });
-            _session = new GameSession<string>(new EventBus());
+            _session = new GameSession<string>(new EventBus(), _schedule);
         }
 
         [TestCase(1, BRONZE, true, false)]
-        [TestCase(2, BRONZE, true, true)]
+        [TestCase(2, BRONZE, true, false)]
         [TestCase(5, SILVER, false, true)]
-        [TestCase(6, BRONZE, true, true)]
+        [TestCase(6, BRONZE, true, false)]
         [TestCase(30, GOLD, false, true)]
         [TestCase(60, GOLD, false, true)]
         [TestCase(65, SILVER, false, true)]
@@ -113,23 +113,34 @@ namespace VertigoDemo.Tests
         }
 
         [Test]
-        public void Leave_IsRejectedBeforeAnyReward()
+        public void Leave_IsRejectedOnABombZone()
         {
+            WinUntil(3);
+
+            Assert.AreEqual(BRONZE, _schedule.For(_session.Zone).Name);
             Assert.IsFalse(_session.CanLeave);
             Assert.Throws<System.InvalidOperationException>(() => _session.Leave());
         }
 
         [Test]
-        public void Leave_IsAllowedAfterASpinOnNormalZone()
+        public void Leave_IsAllowedOnASafeZone()
         {
-            WinUntil(3);
+            WinUntil(5);
 
-            Assert.AreEqual(BRONZE, _schedule.For(_session.Zone).Name);
             Assert.IsTrue(_session.CanLeave);
 
             _session.Leave();
 
             Assert.AreEqual(SessionState.Left, _session.State);
+        }
+
+        [Test]
+        public void Leave_IsRejectedWhileSpinning()
+        {
+            WinUntil(5);
+            _session.BeginSpin();
+
+            Assert.IsFalse(_session.CanLeave);
         }
 
         // Plays winning spins (1 cash each) until the session reaches the given zone.

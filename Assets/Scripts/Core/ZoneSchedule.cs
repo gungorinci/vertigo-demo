@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace VertigoDemo.Core
 {
-    public class ZoneSchedule<TZoneType> where TZoneType : class, IZoneType
+    public class ZoneSchedule<TZoneType> : IZoneLookup where TZoneType : class, IZoneType
     {
         private const int FIRST_ZONE = 1;
         private const int EVERY_ZONE = 1;
@@ -70,6 +70,11 @@ namespace VertigoDemo.Core
                 }
             }
             return best;
+        }
+
+        public bool HasBomb(int zone)
+        {
+            return For(zone).HasBomb;
         }
 
         public bool TryFindNextSpecialZone(int zone, out int nextZone)
