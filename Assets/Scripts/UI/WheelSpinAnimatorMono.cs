@@ -7,7 +7,7 @@ using VertigoDemo.Core;
 namespace VertigoDemo.UI
 {
     [RequireComponent(typeof(AudioSource))]
-    public class WheelSpinAnimatorMono : MonoBehaviour
+    public class WheelSpinAnimatorMono : MonoBehaviour, IWheelSpinAnimator
     {
         private const string WHEEL_TRANSFORM_NAME = "ui_animator_wheel";
         private const string POINTER_NAME = "ui_image_pointer_value";

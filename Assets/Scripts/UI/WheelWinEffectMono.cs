@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace VertigoDemo.UI
 {
-    public class WheelWinEffectMono : MonoBehaviour
+    public class WheelWinEffectMono : MonoBehaviour, IWheelWinEffect
     {
         private const string GLOW_NAME = "ui_image_win_glow";
         private const string FLASH_NAME = "ui_image_win_flash";

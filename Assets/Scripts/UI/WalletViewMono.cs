@@ -4,7 +4,7 @@ using VertigoDemo.Data;
 
 namespace VertigoDemo.UI
 {
-    public class WalletViewMono : MonoBehaviour
+    public class WalletViewMono : MonoBehaviour, IWalletView
     {
         private const string CONTAINER_NAME = "ui_container_wallet";
 

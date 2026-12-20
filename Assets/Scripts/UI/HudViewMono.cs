@@ -4,7 +4,7 @@ using UnityEngine.Serialization;
 
 namespace VertigoDemo.UI
 {
-    public class HudViewMono : MonoBehaviour
+    public class HudViewMono : MonoBehaviour, IHudView
     {
         private const string ZONE_TEXT_NAME = "ui_text_zone_value";
         private const string TITLE_TEXT_NAME = "ui_text_wheel_title_value";

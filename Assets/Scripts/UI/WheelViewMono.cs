@@ -6,7 +6,7 @@ using VertigoDemo.Data;
 
 namespace VertigoDemo.UI
 {
-    public class WheelViewMono : MonoBehaviour
+    public class WheelViewMono : MonoBehaviour, IWheelView
     {
         private const string WHEEL_IMAGE_NAME = "ui_image_spin_wheel_value";
         private const string POINTER_IMAGE_NAME = "ui_image_pointer_value";

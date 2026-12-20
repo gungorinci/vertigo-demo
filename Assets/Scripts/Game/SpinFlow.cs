@@ -4,7 +4,6 @@ using DG.Tweening;
 using UnityEngine;
 using VertigoDemo.Core;
 using VertigoDemo.Data;
-using VertigoDemo.UI;
 
 namespace VertigoDemo.Game
 {
@@ -13,44 +12,21 @@ namespace VertigoDemo.Game
         private readonly IEventBus _bus;
         private readonly GameSession<RewardData> _session;
         private readonly IRandomSource _random;
-        private readonly WheelViewMono _wheelView;
-        private readonly WheelSpinAnimatorMono _spinAnimator;
-        private readonly WheelWinEffectMono _winEffect;
-        private readonly RewardHudViewMono _rewardHud;
-        private readonly RewardFlyEffectMono _rewardFly;
-        private readonly GameObject _owner;
-        private readonly float _resultDelay;
-        private readonly float _flyDelay;
+        private readonly SpinViews _views;
+        private readonly SpinTimings _timings;
 
         private IReadOnlyList<RolledSlice> _slices;
         private string _wheelName;
-        private int _winnerIndex;
-        private RolledSlice _winner;
+        private SpinContext _spin;
+        private Tween _pendingStep;
 
-        public SpinFlow(
-            IEventBus bus,
-            GameSession<RewardData> session,
-            IRandomSource random,
-            WheelViewMono wheelView,
-            WheelSpinAnimatorMono spinAnimator,
-            WheelWinEffectMono winEffect,
-            RewardHudViewMono rewardHud,
-            RewardFlyEffectMono rewardFly,
-            GameObject owner,
-            float resultDelay,
-            float flyDelay)
+        public SpinFlow(IEventBus bus, GameSession<RewardData> session, IRandomSource random, SpinViews views, SpinTimings timings)
         {
             _bus = bus;
             _session = session;
             _random = random;
-            _wheelView = wheelView;
-            _spinAnimator = spinAnimator;
-            _winEffect = winEffect;
-            _rewardHud = rewardHud;
-            _rewardFly = rewardFly;
-            _owner = owner;
-            _resultDelay = resultDelay;
-            _flyDelay = flyDelay;
+            _views = views;
+            _timings = timings;
 
             _bus.Subscribe<SpinRequestedEvent>(OnSpinRequested);
         }
@@ -66,6 +42,10 @@ namespace VertigoDemo.Game
         public void Dispose()
         {
             _bus.Unsubscribe<SpinRequestedEvent>(OnSpinRequested);
+            if (_pendingStep != null)
+            {
+                _pendingStep.Kill();
+            }
         }
 
         #endregion
@@ -94,30 +74,30 @@ namespace VertigoDemo.Game
                 return;
             }
 
-            _winnerIndex = WeightedPicker.Pick(weights, _random);
-            _winner = _slices[_winnerIndex];
+            int winnerIndex = WeightedPicker.Pick(weights, _random);
+            _spin = new SpinContext(winnerIndex, _slices[winnerIndex]);
 
             _session.BeginSpin();
             _bus.Publish(new SpinStartedEvent());
-            _spinAnimator.Spin(_winnerIndex, _slices.Count, _random, OnWheelStopped);
+            _views.SpinAnimator.Spin(winnerIndex, _slices.Count, _random, OnWheelStopped);
         }
 
         private void OnWheelStopped()
         {
-            _winEffect.Play(_winnerIndex);
-            _winner.Reward.Effect.Present(this, _winner.Reward);
+            _views.WinEffect.Play(_spin.WinnerIndex);
+            _spin.Reward.Effect.Present(this, _spin.Reward);
         }
 
         private void FlyReward()
         {
-            RectTransform from = _wheelView.GetSliceIcon(_winnerIndex);
-            Vector3 to = _rewardHud.GetTargetPosition(_winner.Reward);
-            _rewardFly.Fly(_winner.Reward.Icon, from, to, CompleteSpin);
+            RectTransform from = _views.Wheel.GetSliceIcon(_spin.WinnerIndex);
+            Vector3 to = _views.RewardHud.GetTargetPosition(_spin.Reward);
+            _views.RewardFly.Fly(_spin.Reward.Icon, from, to, CompleteSpin);
         }
 
         private void CompleteSpin()
         {
-            _session.CompleteSpin(_winner.Reward, _winner.Amount, _winner.Reward.Effect);
+            _session.CompleteSpin(_spin.Reward, _spin.Winner.Amount, _spin.Reward.Effect);
         }
 
         #endregion
@@ -126,13 +106,13 @@ namespace VertigoDemo.Game
 
         void IRewardPresentation.ShowCollected(RewardData reward)
         {
-            _rewardHud.Reveal(reward);
-            DOVirtual.DelayedCall(_flyDelay, FlyReward).SetLink(_owner);
+            _views.RewardHud.Reveal(reward);
+            _pendingStep = DOVirtual.DelayedCall(_timings.FlyDelay, FlyReward);
         }
 
         void IRewardPresentation.ShowLost()
         {
-            DOVirtual.DelayedCall(_resultDelay, CompleteSpin).SetLink(_owner);
+            _pendingStep = DOVirtual.DelayedCall(_timings.ResultDelay, CompleteSpin);
         }
 
         #endregion

@@ -15,9 +15,7 @@ namespace VertigoDemo.Game
         private readonly ZoneSchedule<ZoneTypeData> _schedule;
         private readonly IRandomSource _random;
         private readonly SpinFlow _spinFlow;
-        private readonly WheelViewMono _wheelView;
-        private readonly WheelWinEffectMono _winEffect;
-        private readonly HudViewMono _hud;
+        private readonly ZoneViews _views;
 
         private bool _isIntroVisible;
 
@@ -27,18 +25,14 @@ namespace VertigoDemo.Game
             ZoneSchedule<ZoneTypeData> schedule,
             IRandomSource random,
             SpinFlow spinFlow,
-            WheelViewMono wheelView,
-            WheelWinEffectMono winEffect,
-            HudViewMono hud)
+            ZoneViews views)
         {
             _bus = bus;
             _session = session;
             _schedule = schedule;
             _random = random;
             _spinFlow = spinFlow;
-            _wheelView = wheelView;
-            _winEffect = winEffect;
-            _hud = hud;
+            _views = views;
 
             _bus.Subscribe<ZoneChangedEvent>(OnZoneChanged);
             _bus.Subscribe<SpinStartedEvent>(OnSpinStarted);
@@ -48,18 +42,18 @@ namespace VertigoDemo.Game
 
         public void ShowZone()
         {
-            _winEffect.Hide();
+            _views.WinEffect.Hide();
 
             ZoneTypeData type = _schedule.For(_session.Zone);
             List<RolledSlice> slices = type.BuildWheel(_session.Zone, _random);
-            _wheelView.Show(type.Wheel, slices);
+            _views.Wheel.Show(type.Wheel, slices);
             _spinFlow.SetSlices(slices, type.Wheel.name);
 
             // The rules are shown until the first spin of a run, and every run starts at zone 1.
             _isIntroVisible = _session.Zone == FIRST_ZONE;
             if (_isIntroVisible)
             {
-                _hud.ShowIntro(_session.Zone);
+                _views.Hud.ShowIntro(_session.Zone);
             }
             else
             {
@@ -103,11 +97,11 @@ namespace VertigoDemo.Game
             int nextZone;
             if (type.HasInfo || !_schedule.TryFindNextSpecialZone(zone, out nextZone))
             {
-                _hud.ShowZone(zone, type.Title, type.Info);
+                _views.Hud.ShowZone(zone, type.Title, type.Info);
                 return;
             }
 
-            _hud.ShowCountdown(zone, type.Title, _schedule.For(nextZone).DisplayName, nextZone - zone);
+            _views.Hud.ShowCountdown(zone, type.Title, _schedule.For(nextZone).DisplayName, nextZone - zone);
         }
 
         #endregion

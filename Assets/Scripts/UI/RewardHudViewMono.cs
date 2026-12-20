@@ -9,7 +9,7 @@ using VertigoDemo.Data;
 
 namespace VertigoDemo.UI
 {
-    public class RewardHudViewMono : MonoBehaviour
+    public class RewardHudViewMono : MonoBehaviour, IRewardHudView
     {
         private const string CONTAINER_NAME = "ui_container_rewards";
         private const string SCROLL_NAME = "ui_scroll_rewards";

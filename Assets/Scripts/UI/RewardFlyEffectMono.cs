@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace VertigoDemo.UI
 {
-    public class RewardFlyEffectMono : MonoBehaviour
+    public class RewardFlyEffectMono : MonoBehaviour, IRewardFlyEffect
     {
         private const string FLY_IMAGE_NAME = "ui_image_reward_fly_value";
         private const string FLY_ANIMATOR_NAME = "ui_animator_reward_fly";
