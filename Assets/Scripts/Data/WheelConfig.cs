@@ -7,8 +7,6 @@ namespace VertigoDemo.Data
     [CreateAssetMenu(fileName = "Wheel_", menuName = "Vertigo Demo/Wheel Config")]
     public class WheelConfig : ScriptableObject
     {
-        private const int SLOT_COUNT = 8;
-
         [SerializeField, FormerlySerializedAs("wheelSprite")] private Sprite _wheelSprite;
         [SerializeField, FormerlySerializedAs("indicatorSprite")] private Sprite _indicatorSprite;
         [SerializeField, FormerlySerializedAs("slices")] private List<WheelSlice> _slices = new List<WheelSlice>();
@@ -34,37 +32,11 @@ namespace VertigoDemo.Data
             get { return _growthPerZone; }
         }
 
-        #region Public API
-
-        public int CountBombSlices()
-        {
-            int bombSlices = 0;
-            foreach (WheelSlice slice in _slices)
-            {
-                foreach (RewardData reward in slice.RewardPool)
-                {
-                    if (reward && reward.IsBomb)
-                    {
-                        bombSlices++;
-                        break;
-                    }
-                }
-            }
-            return bombSlices;
-        }
-
-        #endregion
-
         #region Validation
 
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            if (_slices.Count != SLOT_COUNT)
-            {
-                LogProblem($"has {_slices.Count} slices, the wheel has {SLOT_COUNT} slots.");
-            }
-
             for (int i = 0; i < _slices.Count; i++)
             {
                 WheelSlice slice = _slices[i];
@@ -88,9 +60,9 @@ namespace VertigoDemo.Data
                 {
                     LogProblem($"slice {i} has an empty reward pool.");
                 }
-                if (bombs > 0 && bombs != rewards)
+                if (bombs > 0)
                 {
-                    LogProblem($"slice {i} mixes the bomb with other rewards.");
+                    LogProblem($"slice {i} has a bomb, bombs are placed by the zone type.");
                 }
                 if (slice.MaxAmount < slice.MinAmount)
                 {

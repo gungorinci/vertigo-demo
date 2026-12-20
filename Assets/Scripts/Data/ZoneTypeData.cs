@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using VertigoDemo.Core;
 
@@ -6,9 +8,15 @@ namespace VertigoDemo.Data
     [CreateAssetMenu(fileName = "Zone_", menuName = "Vertigo Demo/Zone Type")]
     public class ZoneTypeData : ScriptableObject, IZoneType
     {
+        public const int WHEEL_SLOT_COUNT = 8;
+        private const int BOMB_AMOUNT = 1;
+
         [SerializeField, Min(1), Tooltip("Every Nth zone is this type. 1 is the default type of every other zone.")]
         private int _interval = 1;
         [SerializeField] private bool _hasBomb;
+        [SerializeField] private RewardData _bombReward;
+        [SerializeField, Range(0, WHEEL_SLOT_COUNT - 1)] private int _bombSlot;
+        [SerializeField, Min(1)] private int _bombWeight = 10;
         [SerializeField] private WheelConfig _wheel;
         [SerializeField] private string _displayName;
         [SerializeField] private string _title;
@@ -50,6 +58,32 @@ namespace VertigoDemo.Data
             get { return !string.IsNullOrEmpty(_info); }
         }
 
+        #region Public API
+
+        public List<RolledSlice> BuildWheel(int zone, IRandomSource random)
+        {
+            if (_hasBomb && !_bombReward)
+            {
+                throw new InvalidOperationException($"{name} has a bomb but no bomb reward is assigned.");
+            }
+
+            List<RolledSlice> slices = WheelRoller.Roll(_wheel, zone, random);
+            var bomb = new RolledSlice(_bombReward, BOMB_AMOUNT, _bombWeight);
+            BombPlacement.Apply(slices, IsBombSlice, _hasBomb, bomb, _bombSlot);
+            return slices;
+        }
+
+        #endregion
+
+        #region Internals
+
+        private static bool IsBombSlice(RolledSlice slice)
+        {
+            return slice.Reward && slice.Reward.IsBomb;
+        }
+
+        #endregion
+
         #region Validation
 
 #if UNITY_EDITOR
@@ -61,11 +95,14 @@ namespace VertigoDemo.Data
                 return;
             }
 
-            int expectedBombSlices = _hasBomb ? 1 : 0;
-            int bombSlices = _wheel.CountBombSlices();
-            if (bombSlices != expectedBombSlices)
+            int slots = _wheel.Slices.Count + (_hasBomb ? 1 : 0);
+            if (slots != WHEEL_SLOT_COUNT)
             {
-                Debug.LogError($"{name}: needs {expectedBombSlices} bomb slice(s), {_wheel.name} has {bombSlices}.", this);
+                Debug.LogError($"{name}: {_wheel.name} gives {slots} slices, the wheel has {WHEEL_SLOT_COUNT} slots.", this);
+            }
+            if (_hasBomb && (!_bombReward || !_bombReward.IsBomb))
+            {
+                Debug.LogError($"{name}: has a bomb, so it needs a bomb reward.", this);
             }
         }
 #endif

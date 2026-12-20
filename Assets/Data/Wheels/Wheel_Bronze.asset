@@ -16,11 +16,6 @@ MonoBehaviour:
   _indicatorSprite: {fileID: 21300000, guid: e3df5b6b5dac87047b3a6d694455e40f, type: 3}
   _slices:
   - _rewardPool:
-    - {fileID: 11400000, guid: 573686d7d87f87547bb2a0d3b51cb350, type: 2}
-    _minAmount: 1
-    _maxAmount: 1
-    _weight: 10
-  - _rewardPool:
     - {fileID: 11400000, guid: a0fbaa10b34c8ba4f8a3b2c28700023e, type: 2}
     _minAmount: 10
     _maxAmount: 50

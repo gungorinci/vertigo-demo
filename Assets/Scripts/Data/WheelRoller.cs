@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using VertigoDemo.Core;
-using VertigoDemo.Data;
 
-namespace VertigoDemo.Game
+namespace VertigoDemo.Data
 {
     public static class WheelRoller
     {
@@ -10,7 +9,7 @@ namespace VertigoDemo.Game
 
         public static List<RolledSlice> Roll(WheelConfig config, int zone, IRandomSource random)
         {
-            var rolled = new List<RolledSlice>(config.Slices.Count);
+            var rolled = new List<RolledSlice>(config.Slices.Count + 1);
 
             foreach (WheelSlice slice in config.Slices)
             {
@@ -18,17 +17,9 @@ namespace VertigoDemo.Game
                     ? slice.RewardPool[random.Range(0, slice.RewardPool.Count)]
                     : null;
 
-                int amount;
-                if (reward && reward.IsBomb)
-                {
-                    amount = 1; // a bomb has no amount, always shown as x1
-                }
-                else
-                {
-                    int max = slice.MaxAmount < slice.MinAmount ? slice.MinAmount : slice.MaxAmount;
-                    int baseAmount = random.Range(slice.MinAmount, max + 1);
-                    amount = RewardScaling.ScaleAmount(baseAmount, zone, config.GrowthPerZone);
-                }
+                int max = slice.MaxAmount < slice.MinAmount ? slice.MinAmount : slice.MaxAmount;
+                int baseAmount = random.Range(slice.MinAmount, max + 1);
+                int amount = RewardScaling.ScaleAmount(baseAmount, zone, config.GrowthPerZone);
                 int weight = reward ? slice.Weight : 0;
                 rolled.Add(new RolledSlice(reward, amount, weight));
             }

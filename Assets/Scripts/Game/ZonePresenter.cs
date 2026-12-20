@@ -50,10 +50,10 @@ namespace VertigoDemo.Game
         {
             _winEffect.Hide();
 
-            WheelConfig config = _schedule.For(_session.Zone).Wheel;
-            List<RolledSlice> slices = WheelRoller.Roll(config, _session.Zone, _random);
-            _wheelView.Show(config, slices);
-            _spinFlow.SetSlices(slices, config.name);
+            ZoneTypeData type = _schedule.For(_session.Zone);
+            List<RolledSlice> slices = type.BuildWheel(_session.Zone, _random);
+            _wheelView.Show(type.Wheel, slices);
+            _spinFlow.SetSlices(slices, type.Wheel.name);
 
             // The rules are shown until the first spin of a run, and every run starts at zone 1.
             _isIntroVisible = _session.Zone == FIRST_ZONE;

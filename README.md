@@ -27,8 +27,10 @@ can leave and keep it all.
 | Every 30th (super) | Gold, special rewards | No |
 
 - Reward amounts grow 8% per zone (`RewardScaling`, set per wheel).
-- A normal wheel has exactly one bomb slice, safe and super wheels have none;
-  `WheelConfig.OnValidate` logs an error otherwise. Empty slices are never picked.
+- The wheel configs hold only rewards. The zone type builds the wheel at runtime
+  and puts exactly one bomb on it when it has a bomb (`ZoneTypeData.BuildWheel`,
+  `BombPlacement`), so a bomb left in a config can never reach the wheel.
+  Empty slices are never picked.
 - Hitting the bomb loses all collected rewards; the game can be restarted.
 - The player can leave only on a zone without a bomb (safe and super) while the
   wheel is not spinning (`ZoneRules.CanLeave`, the rule lives in one place).

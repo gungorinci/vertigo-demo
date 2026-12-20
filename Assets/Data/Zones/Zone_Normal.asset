@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _interval: 1
   _hasBomb: 1
+  _bombReward: {fileID: 11400000, guid: 573686d7d87f87547bb2a0d3b51cb350, type: 2}
+  _bombSlot: 0
+  _bombWeight: 10
   _wheel: {fileID: 11400000, guid: 9e8f0e802b8f3b3489abd1eb25e72707, type: 2}
   _displayName: Normal
   _title: BRONZE SPIN

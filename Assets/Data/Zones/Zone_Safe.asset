@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _interval: 5
   _hasBomb: 0
+  _bombReward: {fileID: 0}
+  _bombSlot: 0
+  _bombWeight: 10
   _wheel: {fileID: 11400000, guid: 27344816dae852d478046259ca6465fa, type: 2}
   _displayName: Safe
   _title: SILVER SPIN
