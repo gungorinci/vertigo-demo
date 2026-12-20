@@ -26,7 +26,12 @@ can leave and keep it all.
 | Every 5th (safe) | Silver | No |
 | Every 30th (super) | Gold, special rewards | No |
 
-- Reward amounts grow 8% per zone (`RewardScaling`, set per wheel).
+- Rewards get better with the zone. Each slice has a base pool and tiers that
+  swap in better items from a given zone (bronze: zone 11, 16, 21, 31; silver: 25;
+  gold: 60), so for example the bronze weapon slice goes from a T1 shotgun to T2
+  and then T3 weapons (`WheelSlice.PoolFor`, `RewardTiers`).
+- Amounts of stackable rewards such as cash, gold and points also grow 8% per zone
+  (`RewardScaling`, set per wheel). Single items such as weapons stay at one.
 - The wheel configs hold only rewards. The zone type builds the wheel at runtime
   and puts exactly one bomb on it when it has a bomb (`ZoneTypeData.BuildWheel`,
   `BombPlacement`), so a bomb left in a config can never reach the wheel.

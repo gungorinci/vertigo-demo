@@ -40,34 +40,45 @@ namespace VertigoDemo.Data
             for (int i = 0; i < _slices.Count; i++)
             {
                 WheelSlice slice = _slices[i];
-                int rewards = 0;
-                int bombs = 0;
+                ValidatePool(slice.RewardPool, $"slice {i}");
 
-                foreach (RewardData reward in slice.RewardPool)
+                int previousZone = 1;
+                foreach (RewardTier tier in slice.Tiers)
                 {
-                    if (!reward)
+                    ValidatePool(tier.RewardPool, $"slice {i}, tier from zone {tier.FromZone},");
+                    if (tier.FromZone <= previousZone)
                     {
-                        continue;
+                        LogProblem($"slice {i} has tiers out of zone order.");
                     }
-                    rewards++;
-                    if (reward.Effect is BombRewardEffect)
-                    {
-                        bombs++;
-                    }
+                    previousZone = tier.FromZone;
                 }
 
-                if (rewards == 0)
-                {
-                    LogProblem($"slice {i} has an empty reward pool.");
-                }
-                if (bombs > 0)
-                {
-                    LogProblem($"slice {i} has a bomb, bombs are placed by the zone type.");
-                }
                 if (slice.MaxAmount < slice.MinAmount)
                 {
                     LogProblem($"slice {i} has Max Amount below Min Amount.");
                 }
+            }
+        }
+
+        private void ValidatePool(IReadOnlyList<RewardData> pool, string owner)
+        {
+            int rewards = 0;
+            foreach (RewardData reward in pool)
+            {
+                if (!reward)
+                {
+                    continue;
+                }
+                rewards++;
+                if (reward.Effect is BombRewardEffect)
+                {
+                    LogProblem($"{owner} has a bomb, bombs are placed by the zone type.");
+                }
+            }
+
+            if (rewards == 0)
+            {
+                LogProblem($"{owner} has an empty reward pool.");
             }
         }
 

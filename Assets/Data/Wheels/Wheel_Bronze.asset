@@ -17,42 +17,90 @@ MonoBehaviour:
   _slices:
   - _rewardPool:
     - {fileID: 11400000, guid: a0fbaa10b34c8ba4f8a3b2c28700023e, type: 2}
+    _tiers: []
     _minAmount: 10
     _maxAmount: 50
     _weight: 10
+    _scalesWithZone: 1
   - _rewardPool:
     - {fileID: 11400000, guid: a330724bbacd7a1469d865aa09e451a9, type: 2}
     - {fileID: 11400000, guid: 415cb0ad3026d74448b37031602f0360, type: 2}
     - {fileID: 11400000, guid: 25b03349974fb064989e934d4ee8d897, type: 2}
+    _tiers:
+    - _fromZone: 11
+      _rewardPool:
+      - {fileID: 11400000, guid: 415cb0ad3026d74448b37031602f0360, type: 2}
+      - {fileID: 11400000, guid: 25b03349974fb064989e934d4ee8d897, type: 2}
+      - {fileID: 11400000, guid: c951649b8928ae847a68060f79d0512b, type: 2}
+    - _fromZone: 21
+      _rewardPool:
+      - {fileID: 11400000, guid: 25b03349974fb064989e934d4ee8d897, type: 2}
+      - {fileID: 11400000, guid: c951649b8928ae847a68060f79d0512b, type: 2}
+      - {fileID: 11400000, guid: 72b4ce69fa74ef54bb43717681038c44, type: 2}
     _minAmount: 1
     _maxAmount: 2
     _weight: 10
+    _scalesWithZone: 1
   - _rewardPool:
     - {fileID: 11400000, guid: b7a69182f281ce646ab831b577fab9ff, type: 2}
     - {fileID: 11400000, guid: 5b60dca988b8d884fbaa787d51a244c0, type: 2}
+    _tiers:
+    - _fromZone: 11
+      _rewardPool:
+      - {fileID: 11400000, guid: 5b60dca988b8d884fbaa787d51a244c0, type: 2}
+      - {fileID: 11400000, guid: 28f2516f608759842a4a9c53a262f1fc, type: 2}
+      - {fileID: 11400000, guid: a3ccdbc767088eb49a09d6cb9a656922, type: 2}
+    - _fromZone: 21
+      _rewardPool:
+      - {fileID: 11400000, guid: f818f828555152c49aa4ef70ee3e703a, type: 2}
+      - {fileID: 11400000, guid: 087ad10a960334f4c8535a240ce9fb62, type: 2}
     _minAmount: 5
     _maxAmount: 15
     _weight: 10
+    _scalesWithZone: 1
   - _rewardPool:
     - {fileID: 11400000, guid: 4f39269599ac9e64b8271543ec7c0fa9, type: 2}
+    _tiers: []
     _minAmount: 20
     _maxAmount: 100
     _weight: 10
+    _scalesWithZone: 1
   - _rewardPool:
     - {fileID: 11400000, guid: 107e3dc7a79fdb64fa30bf70927f5ae8, type: 2}
+    _tiers:
+    - _fromZone: 16
+      _rewardPool:
+      - {fileID: 11400000, guid: 666da79507690634ba4618964fff3ae5, type: 2}
+      - {fileID: 11400000, guid: 2e95b7d5844a59f459c71ba80da6e434, type: 2}
+    - _fromZone: 31
+      _rewardPool:
+      - {fileID: 11400000, guid: 6eb69aa6060d0554fadb9a29bc894fb6, type: 2}
     _minAmount: 1
     _maxAmount: 1
     _weight: 10
+    _scalesWithZone: 0
   - _rewardPool:
     - {fileID: 11400000, guid: 4b200c5d76b95b444868b3b172e58762, type: 2}
     - {fileID: 11400000, guid: acd2be72209c2db49bd80b9d8d164e76, type: 2}
+    _tiers:
+    - _fromZone: 11
+      _rewardPool:
+      - {fileID: 11400000, guid: acd2be72209c2db49bd80b9d8d164e76, type: 2}
+      - {fileID: 11400000, guid: ba580c06a4fac604785d7defb84dfbdc, type: 2}
+    - _fromZone: 21
+      _rewardPool:
+      - {fileID: 11400000, guid: ba580c06a4fac604785d7defb84dfbdc, type: 2}
+      - {fileID: 11400000, guid: 9a661238b0e3eed41b57a5089d5b21ef, type: 2}
     _minAmount: 1
     _maxAmount: 3
     _weight: 10
+    _scalesWithZone: 1
   - _rewardPool:
     - {fileID: 11400000, guid: f6653121a6f503f41900796a6e3d3dbb, type: 2}
     - {fileID: 11400000, guid: 4bfda1494788564458d0dab0adf00b20, type: 2}
+    _tiers: []
     _minAmount: 5
     _maxAmount: 15
     _weight: 10
+    _scalesWithZone: 1
   _growthPerZone: 0.08

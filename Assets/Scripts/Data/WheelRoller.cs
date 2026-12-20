@@ -13,13 +13,15 @@ namespace VertigoDemo.Data
 
             foreach (WheelSlice slice in config.Slices)
             {
-                RewardData reward = slice.RewardPool.Count > 0
-                    ? slice.RewardPool[random.Range(0, slice.RewardPool.Count)]
-                    : null;
+                IReadOnlyList<RewardData> pool = slice.PoolFor(zone);
+                RewardData reward = pool.Count > 0 ? pool[random.Range(0, pool.Count)] : null;
 
                 int max = slice.MaxAmount < slice.MinAmount ? slice.MinAmount : slice.MaxAmount;
-                int baseAmount = random.Range(slice.MinAmount, max + 1);
-                int amount = RewardScaling.ScaleAmount(baseAmount, zone, config.GrowthPerZone);
+                int amount = random.Range(slice.MinAmount, max + 1);
+                if (slice.ScalesWithZone)
+                {
+                    amount = RewardScaling.ScaleAmount(amount, zone, config.GrowthPerZone);
+                }
                 int weight = reward ? slice.Weight : 0;
                 rolled.Add(new RolledSlice(reward, amount, weight));
             }
