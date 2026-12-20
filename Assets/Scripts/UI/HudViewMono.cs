@@ -9,6 +9,7 @@ namespace VertigoDemo.UI
         private const string ZONE_TEXT_NAME = "ui_text_zone_value";
         private const string TITLE_TEXT_NAME = "ui_text_wheel_title_value";
         private const string INFO_TEXT_NAME = "ui_text_wheel_info_value";
+        private const int LAST_SPIN = 1;
 
         [SerializeField, HideInInspector, FormerlySerializedAs("zoneText")] private TMP_Text _zoneText;
         [SerializeField, HideInInspector, FormerlySerializedAs("titleText")] private TMP_Text _titleText;
@@ -26,7 +27,7 @@ namespace VertigoDemo.UI
         public void ShowCountdown(int zone, string title, string nextZoneName, int spinsLeft)
         {
             string info = string.Format(UiTexts.COUNTDOWN_FORMAT, nextZoneName, spinsLeft);
-            if (spinsLeft == 1)
+            if (spinsLeft == LAST_SPIN)
             {
                 info = string.Format(UiTexts.COUNTDOWN_NEXT_FORMAT, nextZoneName);
             }

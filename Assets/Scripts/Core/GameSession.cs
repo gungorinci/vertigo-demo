@@ -23,7 +23,7 @@ namespace VertigoDemo.Core
             _zones = zones;
         }
 
-        public int Zone { get; private set; } = 1;
+        public int Zone { get; private set; } = ZoneRules.FIRST_ZONE;
         public SessionState State { get; private set; } = SessionState.Idle;
 
         public IReadOnlyDictionary<TReward, int> Collected
@@ -87,7 +87,7 @@ namespace VertigoDemo.Core
         public void Restart()
         {
             ClearRewards();
-            Zone = 1;
+            Zone = ZoneRules.FIRST_ZONE;
             PublishZone();
             SetState(SessionState.Idle);
         }

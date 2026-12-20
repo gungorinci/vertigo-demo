@@ -107,7 +107,7 @@ namespace VertigoDemo.UI
             }
             _lastTickTime = Time.time;
             int pitchStep = _random.Range(-UiEffects.TICK_PITCH_STEPS, UiEffects.TICK_PITCH_STEPS + 1);
-            _audioSource.pitch = 1f + UiEffects.TICK_PITCH_VARIATION * pitchStep / UiEffects.TICK_PITCH_STEPS;
+            _audioSource.pitch = UiEffects.BASE_PITCH + UiEffects.TICK_PITCH_VARIATION * pitchStep / UiEffects.TICK_PITCH_STEPS;
             _audioSource.PlayOneShot(_tickClip);
         }
 
@@ -124,7 +124,7 @@ namespace VertigoDemo.UI
 
         private int SliceUnderPointer(float pointerAngle, float sliceAngle)
         {
-            return Mathf.FloorToInt((pointerAngle + _unwrappedAngle) / sliceAngle + 0.5f);
+            return Mathf.FloorToInt((pointerAngle + _unwrappedAngle) / sliceAngle + UiEffects.HALF);
         }
 
         #endregion

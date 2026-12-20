@@ -24,7 +24,7 @@ namespace VertigoDemo.Tests
             var session = new GameSession<string>(bus, new FixedZoneLookup(hasBomb: false));
             var inventory = new Inventory<string>(bus);
             int changes = 0;
-            bus.Subscribe<InventoryChangedEvent>(evt => changes++);
+            bus.Subscribe<InventoryChangedEvent>(changed => changes++);
 
             session.BeginSpin();
             session.CompleteSpin("cash", 7, TestEffects.Collect);

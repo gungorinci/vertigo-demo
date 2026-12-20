@@ -5,7 +5,6 @@ namespace VertigoDemo.Core
 {
     public class ZoneSchedule<TZoneType> : IZoneLookup where TZoneType : class, IZoneType
     {
-        private const int FIRST_ZONE = 1;
         private const int EVERY_ZONE = 1;
 
         private readonly List<TZoneType> _types;
@@ -52,9 +51,9 @@ namespace VertigoDemo.Core
         // The type with the largest interval that divides the zone wins: zone 30 is Super, not Safe.
         public TZoneType For(int zone)
         {
-            if (zone < FIRST_ZONE)
+            if (zone < ZoneRules.FIRST_ZONE)
             {
-                throw new ArgumentOutOfRangeException(nameof(zone), zone, $"Zones start at {FIRST_ZONE}.");
+                throw new ArgumentOutOfRangeException(nameof(zone), zone, $"Zones start at {ZoneRules.FIRST_ZONE}.");
             }
 
             TZoneType best = null;

@@ -62,7 +62,7 @@ namespace VertigoDemo.Game
 
         #region Flow
 
-        private void OnSpinRequested(SpinRequestedEvent evt)
+        private void OnSpinRequested(SpinRequestedEvent spinRequested)
         {
             // The spin button is off outside Idle, so a request here is only a late tap.
             if (!_session.CanSpin)

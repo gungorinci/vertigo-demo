@@ -22,21 +22,21 @@ namespace VertigoDemo.UI
 
         public void Fly(Sprite sprite, RectTransform from, Vector3 to, Action onArrived)
         {
-            RectTransform rt = _flyAnimator;
-            rt.DOKill();
+            RectTransform flyTransform = _flyAnimator;
+            flyTransform.DOKill();
             _onArrived = onArrived;
 
             _flyImage.sprite = sprite;
-            rt.position = from.position;
-            rt.sizeDelta = from.rect.size;
-            rt.localScale = Vector3.one;
-            rt.gameObject.SetActive(true);
+            flyTransform.position = from.position;
+            flyTransform.sizeDelta = from.rect.size;
+            flyTransform.localScale = Vector3.one;
+            flyTransform.gameObject.SetActive(true);
 
-            Vector3 middle = (rt.position + to) * 0.5f + rt.parent.TransformVector(Vector3.up * _arcHeight);
+            Vector3 middle = Vector3.Lerp(flyTransform.position, to, UiEffects.HALF) + flyTransform.parent.TransformVector(Vector3.up * _arcHeight);
 
             DOTween.Sequence()
-                .Join(rt.DOPath(new[] { middle, to }, _duration, PathType.CatmullRom).SetEase(Ease.InOutQuad))
-                .Join(rt.DOScale(UiEffects.FLY_END_SCALE, _duration))
+                .Join(flyTransform.DOPath(new[] { middle, to }, _duration, PathType.CatmullRom).SetEase(Ease.InOutQuad))
+                .Join(flyTransform.DOScale(UiEffects.FLY_END_SCALE, _duration))
                 .OnComplete(OnFlyComplete)
                 .SetLink(gameObject);
         }

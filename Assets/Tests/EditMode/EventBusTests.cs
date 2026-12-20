@@ -17,7 +17,7 @@ namespace VertigoDemo.Tests
         public void Publish_ReachesSubscribersOfThatType()
         {
             int receivedZone = 0;
-            _bus.Subscribe<ZoneChangedEvent>(evt => receivedZone = evt.Zone);
+            _bus.Subscribe<ZoneChangedEvent>(zoneChanged => receivedZone = zoneChanged.Zone);
 
             _bus.Publish(new ZoneChangedEvent(7));
 
@@ -28,7 +28,7 @@ namespace VertigoDemo.Tests
         public void Publish_DoesNotReachSubscribersOfOtherTypes()
         {
             bool called = false;
-            _bus.Subscribe<RewardsClearedEvent>(evt => called = true);
+            _bus.Subscribe<RewardsClearedEvent>(cleared => called = true);
 
             _bus.Publish(new ZoneChangedEvent(1));
 
@@ -39,7 +39,7 @@ namespace VertigoDemo.Tests
         public void Unsubscribe_StopsDelivery()
         {
             int calls = 0;
-            System.Action<InventoryChangedEvent> handler = evt => calls++;
+            System.Action<InventoryChangedEvent> handler = changed => calls++;
             _bus.Subscribe(handler);
             _bus.Unsubscribe(handler);
 
@@ -54,8 +54,8 @@ namespace VertigoDemo.Tests
             var session = new GameSession<string>(_bus, new FixedZoneLookup(hasBomb: true));
             int zone = 0;
             SessionState lastState = SessionState.Spinning;
-            _bus.Subscribe<ZoneChangedEvent>(evt => zone = evt.Zone);
-            _bus.Subscribe<SessionStateChangedEvent>(evt => lastState = evt.State);
+            _bus.Subscribe<ZoneChangedEvent>(zoneChanged => zone = zoneChanged.Zone);
+            _bus.Subscribe<SessionStateChangedEvent>(stateChanged => lastState = stateChanged.State);
 
             session.BeginSpin();
             session.CompleteSpin("cash", 5, TestEffects.Collect);

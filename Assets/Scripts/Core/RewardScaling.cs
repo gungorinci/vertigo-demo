@@ -4,11 +4,13 @@ namespace VertigoDemo.Core
 {
     public static class RewardScaling
     {
+        private const float BASE_MULTIPLIER = 1f;
+
         #region Public API
 
         public static float Multiplier(int zone, float growthPerZone)
         {
-            return 1f + growthPerZone * (zone - 1);
+            return BASE_MULTIPLIER + growthPerZone * (zone - ZoneRules.FIRST_ZONE);
         }
 
         public static int ScaleAmount(int baseAmount, int zone, float growthPerZone)

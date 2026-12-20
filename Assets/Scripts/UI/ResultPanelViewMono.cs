@@ -86,7 +86,7 @@ namespace VertigoDemo.UI
 
             gameObject.SetActive(true);
             _popup.localScale = Vector3.zero;
-            _popup.DOScale(1f, _popDuration).SetEase(Ease.OutBack).SetLink(gameObject);
+            _popup.DOScale(UiEffects.FULL_SCALE, _popDuration).SetEase(Ease.OutBack).SetLink(gameObject);
         }
 
         #endregion

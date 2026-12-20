@@ -38,16 +38,17 @@ namespace VertigoDemo.UI
             // Glow: pops in, then pulses until hidden.
             _glow.gameObject.SetActive(true);
             _glow.rectTransform.localScale = Vector3.zero;
-            _glow.rectTransform.DOScale(1f, UiEffects.GLOW_POP_DURATION).SetEase(Ease.OutBack).SetLink(_glow.gameObject)
+            _glow.rectTransform.DOScale(UiEffects.FULL_SCALE, UiEffects.GLOW_POP_DURATION).SetEase(Ease.OutBack).SetLink(_glow.gameObject)
                 .OnComplete(StartGlowPulse);
 
             // Flash: grows and fades out once.
             _flash.gameObject.SetActive(true);
             _flash.rectTransform.localScale = Vector3.one * UiEffects.FLASH_START_SCALE;
-            Color c = _flash.color;
-            _flash.color = new Color(c.r, c.g, c.b, 1f);
+            Color flashColor = _flash.color;
+            flashColor.a = UiEffects.OPAQUE;
+            _flash.color = flashColor;
             _flash.rectTransform.DOScale(UiEffects.FLASH_END_SCALE, _flashDuration).SetEase(Ease.OutQuad).SetLink(_flash.gameObject);
-            _flash.DOFade(0f, _flashDuration).SetLink(_flash.gameObject);
+            _flash.DOFade(UiEffects.TRANSPARENT, _flashDuration).SetLink(_flash.gameObject);
         }
 
         public void Hide()

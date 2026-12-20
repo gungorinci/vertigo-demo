@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using VertigoDemo.Core;
 
 namespace VertigoDemo.Data
 {
@@ -42,7 +43,7 @@ namespace VertigoDemo.Data
                 WheelSlice slice = _slices[i];
                 ValidatePool(slice.RewardPool, $"slice {i}");
 
-                int previousZone = 1;
+                int previousZone = ZoneRules.FIRST_ZONE;
                 foreach (RewardTier tier in slice.Tiers)
                 {
                     ValidatePool(tier.RewardPool, $"slice {i}, tier from zone {tier.FromZone},");

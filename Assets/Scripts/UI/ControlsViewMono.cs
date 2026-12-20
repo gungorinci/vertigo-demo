@@ -88,10 +88,10 @@ namespace VertigoDemo.UI
             _bus.Publish(new LeaveRequestedEvent());
         }
 
-        private void OnStateChanged(SessionStateChangedEvent evt)
+        private void OnStateChanged(SessionStateChangedEvent sessionStateChanged)
         {
-            _spinButton.interactable = evt.CanSpin;
-            _leaveButton.interactable = evt.CanLeave;
+            _spinButton.interactable = sessionStateChanged.CanSpin;
+            _leaveButton.interactable = sessionStateChanged.CanLeave;
         }
 
         #endregion

@@ -13,6 +13,7 @@ namespace VertigoDemo.UI
     {
         private const string CONTAINER_NAME = "ui_container_rewards";
         private const string SCROLL_NAME = "ui_scroll_rewards";
+        private const float SCROLL_RIGHT_END = 1f;
 
         [SerializeField, FormerlySerializedAs("boxPrefab")] private RewardBoxViewMono _boxPrefab;
         [SerializeField, HideInInspector, FormerlySerializedAs("container")] private RectTransform _container;
@@ -74,7 +75,8 @@ namespace VertigoDemo.UI
 
         public void Reveal(RewardData reward)
         {
-            float target = 1f;
+            // A new reward is added at the right end, so scroll there unless its box already exists.
+            float target = SCROLL_RIGHT_END;
             RewardBoxViewMono box;
             if (_boxes.TryGetValue(reward, out box))
             {
@@ -94,7 +96,7 @@ namespace VertigoDemo.UI
 
             // A new box is appended at the right end of the container.
             float spacing = _layout && _boxes.Count > 0 ? _layout.spacing : 0f;
-            float halfBox = ((RectTransform)_boxPrefab.transform).rect.width * 0.5f;
+            float halfBox = ((RectTransform)_boxPrefab.transform).rect.width * UiEffects.HALF;
             float rightPadding = _layout ? _layout.padding.right : 0f;
             float lastBoxRight = _container.rect.xMax - rightPadding;
             var local = new Vector3(lastBoxRight + spacing + halfBox, _container.rect.center.y);
@@ -121,12 +123,12 @@ namespace VertigoDemo.UI
 
         #region Handlers
 
-        private void OnRewardChanged(RewardChangedEvent<RewardData> evt)
+        private void OnRewardChanged(RewardChangedEvent<RewardData> rewardChanged)
         {
-            SetReward(evt.Reward, evt.Total);
+            SetReward(rewardChanged.Reward, rewardChanged.Total);
         }
 
-        private void OnRewardsCleared(RewardsClearedEvent evt)
+        private void OnRewardsCleared(RewardsClearedEvent rewardsCleared)
         {
             Clear();
         }
@@ -162,7 +164,7 @@ namespace VertigoDemo.UI
             {
                 return 0f;
             }
-            float leftEdge = box.anchoredPosition.x - viewportWidth * 0.5f;
+            float leftEdge = box.anchoredPosition.x - viewportWidth * UiEffects.HALF;
             return Mathf.Clamp01(leftEdge / hiddenWidth);
         }
 

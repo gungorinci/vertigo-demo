@@ -17,7 +17,7 @@ namespace VertigoDemo.UI
         public void Show(Sprite sprite, int amount)
         {
             _icon.sprite = sprite;
-            _amountText.text = amount.ToString();
+            _amountText.text = AmountFormatter.FormatTotal(amount);
         }
 
         #endregion

@@ -8,8 +8,6 @@ namespace VertigoDemo.Game
 {
     public class ZonePresenter : IDisposable
     {
-        private const int FIRST_ZONE = 1;
-
         private readonly IEventBus _bus;
         private readonly GameSession<RewardData> _session;
         private readonly ZoneSchedule<ZoneTypeData> _schedule;
@@ -50,7 +48,7 @@ namespace VertigoDemo.Game
             _spinFlow.SetSlices(slices, type.Wheel.name);
 
             // The rules are shown until the first spin of a run, and every run starts at zone 1.
-            _isIntroVisible = _session.Zone == FIRST_ZONE;
+            _isIntroVisible = _session.Zone == ZoneRules.FIRST_ZONE;
             if (_isIntroVisible)
             {
                 _views.Hud.ShowIntro(_session.Zone);
@@ -71,12 +69,12 @@ namespace VertigoDemo.Game
 
         #region Handlers
 
-        private void OnZoneChanged(ZoneChangedEvent evt)
+        private void OnZoneChanged(ZoneChangedEvent zoneChanged)
         {
             ShowZone();
         }
 
-        private void OnSpinStarted(SpinStartedEvent evt)
+        private void OnSpinStarted(SpinStartedEvent spinStarted)
         {
             if (!_isIntroVisible)
             {

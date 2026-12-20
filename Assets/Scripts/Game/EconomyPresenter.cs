@@ -55,15 +55,15 @@ namespace VertigoDemo.Game
 
         #region Handlers
 
-        private void OnStateChanged(SessionStateChangedEvent evt)
+        private void OnStateChanged(SessionStateChangedEvent sessionStateChanged)
         {
-            if (evt.State == SessionState.Left)
+            if (sessionStateChanged.State == SessionState.Left)
             {
                 _inventory.AddAll(_session.Collected);
             }
         }
 
-        private void OnInventoryChanged(InventoryChangedEvent evt)
+        private void OnInventoryChanged(InventoryChangedEvent inventoryChanged)
         {
             _saveStore.Save(InventorySave.Write(_inventory.Items));
             ShowWallet();

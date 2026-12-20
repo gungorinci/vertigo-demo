@@ -124,7 +124,7 @@ namespace VertigoDemo.Game
 
         #region Handlers
 
-        private void OnLeaveRequested(LeaveRequestedEvent evt)
+        private void OnLeaveRequested(LeaveRequestedEvent leaveRequested)
         {
             // The leave button is off when leaving is not allowed, so a request here is only a late tap.
             if (!_session.CanLeave)
@@ -135,7 +135,7 @@ namespace VertigoDemo.Game
             _session.Leave();
         }
 
-        private void OnRestartRequested(RestartRequestedEvent evt)
+        private void OnRestartRequested(RestartRequestedEvent restartRequested)
         {
             _session.Restart();
         }
