@@ -10,12 +10,14 @@ namespace VertigoDemo.UI
     public class ResultPanelViewMono : MonoBehaviour, IResultPanelView
     {
         private const string POPUP_NAME = "ui_animator_popup_result";
+        private const string CARD_NAME = "ui_image_result_card_value";
         private const string ICON_NAME = "ui_image_result_icon_value";
         private const string TITLE_NAME = "ui_text_result_title_value";
         private const string RESTART_BUTTON_NAME = "ui_button_restart";
         private const string RESTART_TEXT_NAME = "ui_text_restart_value";
 
         [SerializeField, HideInInspector, FormerlySerializedAs("popup")] private RectTransform _popup;
+        [SerializeField, HideInInspector] private Image _card;
         [SerializeField, HideInInspector, FormerlySerializedAs("icon")] private Image _icon;
         [SerializeField, HideInInspector, FormerlySerializedAs("title")] private TMP_Text _title;
         [SerializeField, HideInInspector, FormerlySerializedAs("restartButton")] private Button _restartButton;
@@ -23,6 +25,8 @@ namespace VertigoDemo.UI
 
         [SerializeField] private Sprite _loseIcon;
         [SerializeField] private Sprite _winIcon;
+        [SerializeField] private Color _loseCardColor = Color.red;
+        [SerializeField] private Color _winCardColor = Color.green;
         [SerializeField, Min(0f), FormerlySerializedAs("popDuration")] private float _popDuration = 0.3f;
 
         private IEventBus _bus;
@@ -38,12 +42,12 @@ namespace VertigoDemo.UI
 
         public void ShowLost()
         {
-            Show(_loseIcon, UiTexts.LOSE_TITLE, UiTexts.LOSE_BUTTON);
+            Show(_loseIcon, _loseCardColor, UiTexts.LOSE_TITLE, UiTexts.LOSE_BUTTON);
         }
 
         public void ShowWon()
         {
-            Show(_winIcon, UiTexts.WIN_TITLE, UiTexts.WIN_BUTTON);
+            Show(_winIcon, _winCardColor, UiTexts.WIN_TITLE, UiTexts.WIN_BUTTON);
         }
 
         public void Hide()
@@ -78,8 +82,9 @@ namespace VertigoDemo.UI
 
         #region Popup
 
-        private void Show(Sprite iconSprite, string titleText, string buttonText)
+        private void Show(Sprite iconSprite, Color cardColor, string titleText, string buttonText)
         {
+            _card.color = cardColor;
             _icon.sprite = iconSprite;
             _title.text = titleText;
             _restartText.text = buttonText;
@@ -95,6 +100,7 @@ namespace VertigoDemo.UI
         private void OnValidate()
         {
             _popup = transform.FindDeepComponent<RectTransform>(POPUP_NAME);
+            _card = transform.FindDeepComponent<Image>(CARD_NAME);
             _icon = transform.FindDeepComponent<Image>(ICON_NAME);
             _title = transform.FindDeepComponent<TMP_Text>(TITLE_NAME);
             _restartButton = transform.FindDeepComponent<Button>(RESTART_BUTTON_NAME);

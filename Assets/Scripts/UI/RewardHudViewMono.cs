@@ -13,7 +13,8 @@ namespace VertigoDemo.UI
     {
         private const string CONTAINER_NAME = "ui_container_rewards";
         private const string SCROLL_NAME = "ui_scroll_rewards";
-        private const float SCROLL_RIGHT_END = 1f;
+        private const float SCROLL_BOTTOM_END = 0f;
+        private const float SCROLL_TOP_END = 1f;
 
         [SerializeField, FormerlySerializedAs("boxPrefab")] private RewardBoxViewMono _boxPrefab;
         [SerializeField, HideInInspector, FormerlySerializedAs("container")] private RectTransform _container;
@@ -23,14 +24,14 @@ namespace VertigoDemo.UI
         private readonly Dictionary<RewardData, RewardBoxViewMono> _boxes = new Dictionary<RewardData, RewardBoxViewMono>();
         private IEventBus _bus;
         private ObjectPool<RewardBoxViewMono> _boxPool;
-        private HorizontalLayoutGroup _layout;
+        private VerticalLayoutGroup _layout;
 
         #region Unity
 
         private void Awake()
         {
             _boxPool = new ObjectPool<RewardBoxViewMono>(CreateBox, OnGetBox, OnReleaseBox);
-            _layout = _container.GetComponent<HorizontalLayoutGroup>();
+            _layout = _container.GetComponent<VerticalLayoutGroup>();
         }
 
         private void OnEnable()
@@ -75,8 +76,8 @@ namespace VertigoDemo.UI
 
         public void Reveal(RewardData reward)
         {
-            // A new reward is added at the right end, so scroll there unless its box already exists.
-            float target = SCROLL_RIGHT_END;
+            // A new reward is added at the bottom, so scroll there unless its box already exists.
+            float target = SCROLL_BOTTOM_END;
             RewardBoxViewMono box;
             if (_boxes.TryGetValue(reward, out box))
             {
@@ -84,7 +85,7 @@ namespace VertigoDemo.UI
             }
 
             _scroll.DOKill();
-            _scroll.DOHorizontalNormalizedPos(target, _revealDuration).SetLink(gameObject);
+            _scroll.DOVerticalNormalizedPos(target, _revealDuration).SetLink(gameObject);
         }
 
         public Vector3 GetTargetPosition(RewardData reward)
@@ -94,12 +95,12 @@ namespace VertigoDemo.UI
                 return box.transform.position;
             }
 
-            // A new box is appended at the right end of the container.
+            // A new box is appended below the last one.
             float spacing = _layout && _boxes.Count > 0 ? _layout.spacing : 0f;
-            float halfBox = ((RectTransform)_boxPrefab.transform).rect.width * UiEffects.HALF;
-            float rightPadding = _layout ? _layout.padding.right : 0f;
-            float lastBoxRight = _container.rect.xMax - rightPadding;
-            var local = new Vector3(lastBoxRight + spacing + halfBox, _container.rect.center.y);
+            float halfBox = ((RectTransform)_boxPrefab.transform).rect.height * UiEffects.HALF;
+            float bottomPadding = _layout ? _layout.padding.bottom : 0f;
+            float lastBoxBottom = _container.rect.yMin + bottomPadding;
+            var local = new Vector3(_container.rect.center.x, lastBoxBottom - spacing - halfBox);
             return _container.TransformPoint(local);
         }
 
@@ -156,16 +157,17 @@ namespace VertigoDemo.UI
             _boxes.Clear();
         }
 
+        // The container is anchored at the top and grows down, so a box's y is negative.
         private float NormalizedPositionOf(RectTransform box)
         {
-            float viewportWidth = _scroll.viewport.rect.width;
-            float hiddenWidth = _container.rect.width - viewportWidth;
-            if (hiddenWidth <= 0f)
+            float viewportHeight = _scroll.viewport.rect.height;
+            float hiddenHeight = _container.rect.height - viewportHeight;
+            if (hiddenHeight <= 0f)
             {
-                return 0f;
+                return SCROLL_TOP_END;
             }
-            float leftEdge = box.anchoredPosition.x - viewportWidth * UiEffects.HALF;
-            return Mathf.Clamp01(leftEdge / hiddenWidth);
+            float topEdge = -box.anchoredPosition.y - viewportHeight * UiEffects.HALF;
+            return SCROLL_TOP_END - Mathf.Clamp01(topEdge / hiddenHeight);
         }
 
         #endregion

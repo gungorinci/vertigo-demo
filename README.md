@@ -13,9 +13,9 @@ can leave and keep it all.
 
 | | 20:9 (2400×1080) | 16:9 (1920×1080) | 4:3 (1600×1200) |
 |---|---|---|---|
+| Start | ![](Screenshots/intro_20x9.png) | ![](Screenshots/intro_16x9.png) | ![](Screenshots/intro_4x3.png) |
 | Bronze spin | ![](Screenshots/bronze_20x9.png) | ![](Screenshots/bronze_16x9.png) | ![](Screenshots/bronze_4x3.png) |
 | Silver spin (safe zone) | ![](Screenshots/silver_20x9.png) | ![](Screenshots/silver_16x9.png) | ![](Screenshots/silver_4x3.png) |
-| Rewards collected | ![](Screenshots/collected_20x9.png) | ![](Screenshots/collected_16x9.png) | ![](Screenshots/collected_4x3.png) |
 | Bomb | ![](Screenshots/bomb_20x9.png) | ![](Screenshots/bomb_16x9.png) | ![](Screenshots/bomb_4x3.png) |
 
 ## Rules
@@ -27,9 +27,11 @@ can leave and keep it all.
 | Every 30th (super) | Gold, special rewards | No |
 
 - Rewards get better with the zone. Each slice has a base pool and tiers that
-  swap in better items from a given zone (bronze: zone 11, 16, 21, 31; silver: 25;
-  gold: 60), so for example the bronze weapon slice goes from a T1 shotgun to T2
-  and then T3 weapons (`WheelSlice.PoolFor`, `RewardTiers`).
+  swap in a better item right after each safe zone (bronze: zone 6, 11, 16, 21;
+  silver: 15, 25; gold: 60). The step is fixed, not a roll: on zone 7 the chest
+  slice is always a standard chest, on zone 12 a bronze one, and the weapon slice
+  goes from a T1 shotgun to T2 and then T3 weapons (`WheelSlice.PoolFor`,
+  `RewardTiers`).
 - Amounts of stackable rewards such as cash, gold and points also grow 8% per zone
   (`RewardScaling`, set per wheel). Single items such as weapons stay at one.
 - The wheel configs hold only rewards. The zone type builds the wheel at runtime
@@ -50,10 +52,10 @@ can leave and keep it all.
 
 ```
 Assets/
-  Art/          Atlases, Backgrounds, Rewards, UI, VFX, Wheel (sprites)
+  Art/          Atlases, Rewards, UI, VFX, Wheel (sprites)
   Audio/        Wheel tick sound
   Data/         ScriptableObject assets: Rewards/, Wheels/, Zones/, RandomSettings
-  Prefabs/      Reusable UI prefabs (reward box, wallet box)
+  Prefabs/      Reusable UI prefabs (reward box, wallet box, zone cell, zone badge)
   Scenes/       Wheel scene
   Scripts/
     Core/       Pure C# game rules, no UnityEngine (own assembly: Wheel.Core)
@@ -96,7 +98,12 @@ Three layers, so the rules can be tested without Unity:
    - `EconomyPresenter` (inventory, save, wallet) and `ZonePresenter`
      (zone setup, intro, countdown) listen to the bus.
    - Views (`WheelViewMono`, `WheelSpinAnimatorMono`, `HudViewMono`, `RewardHudViewMono`,
-     `ResultPanelViewMono`, effects) only show what they are given.
+     `ZoneBarViewMono`, `ZoneBadgeViewMono`, `ResultPanelViewMono`, effects) only show
+     what they are given. Presenters talk to them through interfaces (`IHudView`,
+     `IZoneBarView`, ...), so a presenter never touches a MonoBehaviour directly.
+   - The zone bar shows the zones around the current one in their zone type's
+     accent color (`ZoneTypeData.AccentColor`); the badges show the next safe and
+     super zone (`ZoneSchedule.TryFindNextZoneOf`).
    - Dependencies point one way: Game uses UI, Data and Core; UI uses Data
      and Core and never Game.
 
@@ -112,8 +119,8 @@ hard-coded to 45°). The animation never decides the result.
 - **DOTween:** wheel spin, win glow, reward flight to the HUD, reward box pop
   and the result popup.
 - **Sprite Atlas:** `Assets/Art/Atlases/ui_atlas_main` packs the UI, wheel and
-  reward sprites (V2, no rotation / tight packing for UI). The whole game
-  screen draws in 8 batches.
+  reward sprites (no rotation / tight packing for UI). It is a V1 atlas because
+  Sprite Atlas V2 is still experimental in 2021.3 and drew stray triangles.
 - **UI rules:**
   - Canvas Scaler: Scale With Screen Size 1920×1080, Expand; TextMeshPro only.
   - Runtime-changing elements end with `_value`; names go general to
@@ -124,7 +131,9 @@ hard-coded to 45°). The animation never decides the result.
   - Buttons and child references are found in `OnValidate` by name and stored
     in hidden serialized fields; clicks are bound in code with `AddListener`.
     No OnClick or event wiring in the Inspector.
-  - Buttons and frames use Sliced sprites; images keep their aspect ratio.
+  - Buttons, panels and frames use Sliced sprites; images keep their aspect ratio.
+  - All UI lives in the scene and prefabs and is set up in the Inspector; nothing
+    is built from code except pooled reward boxes.
 - **Pooling:** reward boxes come from an `ObjectPool` and are released on
   when the rewards are cleared instead of destroyed.
 - **Code standard:** `Mono` suffix on MonoBehaviours, `_camelCase` fields,
