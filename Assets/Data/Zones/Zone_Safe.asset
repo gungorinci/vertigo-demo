@@ -20,4 +20,5 @@ MonoBehaviour:
   _wheel: {fileID: 11400000, guid: 27344816dae852d478046259ca6465fa, type: 2}
   _displayName: Safe
   _title: SILVER SPIN
+  _accentColor: {r: 0.5254902, g: 0.84705883, b: 0.3529412, a: 1}
   _info: 'SAFE ZONE: no bomb, better rewards'

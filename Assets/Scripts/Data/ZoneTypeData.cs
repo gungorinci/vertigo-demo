@@ -20,6 +20,8 @@ namespace VertigoDemo.Data
         [SerializeField] private WheelConfig _wheel;
         [SerializeField] private string _displayName;
         [SerializeField] private string _title;
+        [SerializeField, Tooltip("Colors the wheel title and this type's zones on the zone bar.")]
+        private Color _accentColor = Color.white;
         [SerializeField, Tooltip("Leave empty to show the spins left until the next special zone.")]
         private string _info;
 
@@ -46,6 +48,11 @@ namespace VertigoDemo.Data
         public string Title
         {
             get { return _title; }
+        }
+
+        public Color AccentColor
+        {
+            get { return _accentColor; }
         }
 
         public string Info

@@ -66,6 +66,44 @@ namespace VertigoDemo.Tests
             Assert.AreEqual(expectedZone, nextZone);
         }
 
+        [TestCase(SILVER, 1, 5)]
+        [TestCase(SILVER, 5, 5)]
+        [TestCase(SILVER, 26, 35)]
+        [TestCase(GOLD, 1, 30)]
+        [TestCase(GOLD, 31, 60)]
+        [TestCase(BRONZE, 5, 6)]
+        public void NextZoneOfType_SkipsZonesWonByAnotherType(string typeName, int fromZone, int expectedZone)
+        {
+            TestZoneType type = null;
+            foreach (TestZoneType candidate in _schedule.Types)
+            {
+                if (candidate.Name == typeName)
+                {
+                    type = candidate;
+                }
+            }
+            int zone;
+
+            Assert.IsTrue(_schedule.TryFindNextZoneOf(type, fromZone, out zone));
+            Assert.AreEqual(expectedZone, zone);
+        }
+
+        [Test]
+        public void NextZoneOfType_IsNotFoundForATypeThatAlwaysLoses()
+        {
+            // Same interval as silver but listed after it, so silver takes every one of its zones.
+            var shadowed = new TestZoneType("shadowed", 5, false);
+            var schedule = new ZoneSchedule<TestZoneType>(new[]
+            {
+                new TestZoneType(BRONZE, 1, true),
+                new TestZoneType(SILVER, 5, false),
+                shadowed
+            });
+            int zone;
+
+            Assert.IsFalse(schedule.TryFindNextZoneOf(shadowed, 1, out zone));
+        }
+
         [Test]
         public void NewZoneType_NeedsNoCodeChange()
         {

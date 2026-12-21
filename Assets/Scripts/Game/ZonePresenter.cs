@@ -46,12 +46,14 @@ namespace VertigoDemo.Game
             List<RolledSlice> slices = type.BuildWheel(_session.Zone, _random);
             _views.Wheel.Show(type.Wheel, slices);
             _spinFlow.SetSlices(slices, type.Wheel.name);
+            _views.ZoneBar.Show(_session.Zone, _schedule);
+            ShowBadges();
 
             // The rules are shown until the first spin of a run, and every run starts at zone 1.
             _isIntroVisible = _session.Zone == ZoneRules.FIRST_ZONE;
             if (_isIntroVisible)
             {
-                _views.Hud.ShowIntro(_session.Zone);
+                _views.Hud.ShowIntro(type.AccentColor);
             }
             else
             {
@@ -95,11 +97,23 @@ namespace VertigoDemo.Game
             int nextZone;
             if (type.HasInfo || !_schedule.TryFindNextSpecialZone(zone, out nextZone))
             {
-                _views.Hud.ShowZone(zone, type.Title, type.Info);
+                _views.Hud.ShowZone(type.Title, type.AccentColor, type.Info);
                 return;
             }
 
-            _views.Hud.ShowCountdown(zone, type.Title, _schedule.For(nextZone).DisplayName, nextZone - zone);
+            _views.Hud.ShowCountdown(type.Title, type.AccentColor, _schedule.For(nextZone).DisplayName, nextZone - zone);
+        }
+
+        private void ShowBadges()
+        {
+            foreach (IZoneBadgeView badge in _views.Badges)
+            {
+                int nextZone;
+                if (_schedule.TryFindNextZoneOf(badge.ZoneType, _session.Zone, out nextZone))
+                {
+                    badge.Show(nextZone);
+                }
+            }
         }
 
         #endregion

@@ -24,6 +24,8 @@ namespace VertigoDemo.Game
         [SerializeField, HideInInspector, FormerlySerializedAs("winEffect")] private WheelWinEffectMono _winEffect;
         [SerializeField, HideInInspector, FormerlySerializedAs("rewardFly")] private RewardFlyEffectMono _rewardFly;
         [SerializeField, HideInInspector, FormerlySerializedAs("walletView")] private WalletViewMono _walletView;
+        [SerializeField, HideInInspector] private ZoneBarViewMono _zoneBar;
+        [SerializeField, HideInInspector] private ZoneBadgeViewMono[] _zoneBadges;
 
         private IRandomSource _random;
         private readonly IEventBus _bus = new EventBus();
@@ -49,7 +51,7 @@ namespace VertigoDemo.Game
             _spinFlow = new SpinFlow(_bus, _session, _random, spinViews, new SpinTimings(_resultDelay, _flyDelay));
             _economy = new EconomyPresenter(_bus, _session, new FileSaveStore(), _walletView, CollectRewards(zoneTypes));
             _zones = new ZonePresenter(_bus, _session, schedule, _random, _spinFlow,
-                new ZoneViews(_wheelView, _winEffect, _hud));
+                new ZoneViews(_wheelView, _winEffect, _hud, _zoneBar, _zoneBadges));
             Subscribe();
             _zones.ShowZone();
             _session.AnnounceState();
@@ -165,10 +167,12 @@ namespace VertigoDemo.Game
             _winEffect = GetComponentInChildren<WheelWinEffectMono>(true);
             _rewardFly = GetComponentInChildren<RewardFlyEffectMono>(true);
             _walletView = GetComponentInChildren<WalletViewMono>(true);
+            _zoneBar = GetComponentInChildren<ZoneBarViewMono>(true);
+            _zoneBadges = GetComponentsInChildren<ZoneBadgeViewMono>(true);
 
             if (!_controls || !_wheelView || !_spinAnimator
                 || !_resultPanel || !_hud || !_rewardHud || !_winEffect || !_rewardFly
-                || !_walletView)
+                || !_walletView || !_zoneBar)
             {
                 Debug.LogWarning($"{name}: a button or view was not found.", this);
             }

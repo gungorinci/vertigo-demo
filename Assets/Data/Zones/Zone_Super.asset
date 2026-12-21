@@ -20,4 +20,5 @@ MonoBehaviour:
   _wheel: {fileID: 11400000, guid: 2bccbddfd09eee34db4dde801b196d39, type: 2}
   _displayName: Super
   _title: GOLDEN SPIN
+  _accentColor: {r: 1, g: 0.7882353, b: 0.23529412, a: 1}
   _info: 'SUPER ZONE: no bomb, special rewards'

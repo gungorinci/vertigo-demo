@@ -76,6 +76,37 @@ namespace VertigoDemo.Core
             return For(zone).HasBomb;
         }
 
+        // The first zone from the given one on that is of this type. Zone 30 is Super, so it is
+        // skipped when looking for the next Safe zone after 26.
+        public bool TryFindNextZoneOf(TZoneType type, int fromZone, out int zone)
+        {
+            zone = fromZone;
+            if (type == null || !_types.Contains(type))
+            {
+                return false;
+            }
+
+            int largestInterval = EVERY_ZONE;
+            foreach (TZoneType other in _types)
+            {
+                largestInterval = Math.Max(largestInterval, other.Interval);
+            }
+
+            // Which type wins a zone repeats with the larger interval, so a type that loses
+            // this many of its zones in a row loses all of them.
+            zone = Math.Max(fromZone, ZoneRules.FIRST_ZONE);
+            zone += (type.Interval - zone % type.Interval) % type.Interval;
+            for (int tries = 0; tries < largestInterval; tries++)
+            {
+                if (For(zone) == type)
+                {
+                    return true;
+                }
+                zone += type.Interval;
+            }
+            return false;
+        }
+
         public bool TryFindNextSpecialZone(int zone, out int nextZone)
         {
             nextZone = zone + 1;

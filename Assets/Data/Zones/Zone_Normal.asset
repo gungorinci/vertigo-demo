@@ -20,4 +20,5 @@ MonoBehaviour:
   _wheel: {fileID: 11400000, guid: 9e8f0e802b8f3b3489abd1eb25e72707, type: 2}
   _displayName: Normal
   _title: BRONZE SPIN
+  _accentColor: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}
   _info: 
