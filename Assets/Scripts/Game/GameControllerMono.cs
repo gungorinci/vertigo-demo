@@ -102,16 +102,26 @@ namespace VertigoDemo.Game
             {
                 foreach (WheelSlice slice in zoneType.Wheel.Slices)
                 {
-                    foreach (RewardData reward in slice.RewardPool)
+                    AddNew(rewards, slice.RewardPool);
+                    // Rewards from later tiers are saved too, so they must be known when the save is read.
+                    foreach (RewardTier tier in slice.Tiers)
                     {
-                        if (reward && !rewards.Contains(reward))
-                        {
-                            rewards.Add(reward);
-                        }
+                        AddNew(rewards, tier.RewardPool);
                     }
                 }
             }
             return rewards;
+        }
+
+        private static void AddNew(List<RewardData> rewards, IReadOnlyList<RewardData> pool)
+        {
+            foreach (RewardData reward in pool)
+            {
+                if (reward && !rewards.Contains(reward))
+                {
+                    rewards.Add(reward);
+                }
+            }
         }
 
         private void Subscribe()
