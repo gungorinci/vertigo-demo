@@ -14,6 +14,7 @@ namespace VertigoDemo.Game
 
         [SerializeField, Min(0f), FormerlySerializedAs("resultDelay")] private float _resultDelay = 1f;
         [SerializeField, Min(0f), FormerlySerializedAs("flyDelay")] private float _flyDelay = 0.4f;
+        [SerializeField, Tooltip("Android runs at 30 fps unless asked for more.")] private int _targetFrameRate = 60;
 
         [SerializeField, HideInInspector, FormerlySerializedAs("controls")] private ControlsViewMono _controls;
         [SerializeField, HideInInspector, FormerlySerializedAs("wheelView")] private WheelViewMono _wheelView;
@@ -36,6 +37,11 @@ namespace VertigoDemo.Game
         private ResultPresenter _result;
 
         #region Unity
+
+        private void Awake()
+        {
+            Application.targetFrameRate = _targetFrameRate;
+        }
 
         private void Start()
         {
